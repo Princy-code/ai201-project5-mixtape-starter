@@ -68,6 +68,8 @@ Every route delegates immediately to a single service function; routes do input 
 
 **My fix and side-effect check:** After the commit in `rate_song`, I added a `create_notification` call with `notification_type="song_rated"`, guarded by `if song.shared_by != user_id` so users aren't notified for rating their own songs — mirroring the existing `add_to_playlist` guard. I verified three cases manually: (1) a friend rating your song creates exactly one notification; (2) rating your own song creates none; (3) updating an existing rating still notifies. I also ran the full test suite (13 tests) to confirm no regression in the rating upsert path.
 
+![git log showing the commit history for the Issue #4 fix](./git-log.png)
+
 ---
 
 ### Issue #5 — The last song in a playlist never shows up
